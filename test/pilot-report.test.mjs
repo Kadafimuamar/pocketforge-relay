@@ -11,6 +11,7 @@ const valid = {
   runtime: 'Node.js v24.15.0 / npm 11.12.1 / Windows',
   commands: [{ command: 'npm test', exitCode: 0 }],
   artifacts: [{ path: 'dist/app.js', sha256: 'b'.repeat(64) }],
+  notRun: ['physical device: NOT RUN because no device was available'],
 };
 
 test('accepts complete external pilot evidence', () => {
@@ -29,4 +30,6 @@ test('rejects incomplete or inferred pilot evidence', () => {
   assert.throws(() => validatePilotReport({ ...valid, artifacts: [{ path: '../secret', sha256: 'b'.repeat(64) }] }), /artifact evidence/);
   assert.throws(() => validatePilotReport({ ...valid, artifacts: [valid.artifacts[0], valid.artifacts[0]] }), /artifact evidence/);
   assert.throws(() => validatePilotReport({ ...valid, artifacts: Array(65).fill(valid.artifacts[0]) }), /at most 64/);
+  assert.throws(() => validatePilotReport({ ...valid, notRun: ['device unknown'] }), /name the check and reason/);
+  assert.throws(() => validatePilotReport({ ...valid, notRun: Array(33).fill(valid.notRun[0]) }), /at most 32/);
 });

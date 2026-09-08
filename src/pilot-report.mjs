@@ -40,5 +40,9 @@ export function validatePilotReport(report) {
     if (!artifact || !isSafeArtifactPath(artifact.path) || !SHA256.test(artifact.sha256 || '') || artifactPaths.has(artifact.path)) throw new Error('Pilot artifact evidence is malformed.');
     artifactPaths.add(artifact.path);
   }
+  if (!Array.isArray(report.notRun) || report.notRun.length > 32) throw new Error('Pilot notRun must contain at most 32 entries.');
+  for (const entry of report.notRun) {
+    if (!isBoundedLine(entry, 512) || !/^[^:]+: NOT RUN because .+$/.test(entry)) throw new Error('Pilot NOT RUN evidence must name the check and reason.');
+  }
   return report;
 }
