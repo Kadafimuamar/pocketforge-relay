@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validatePilotReport } from '../src/pilot-report.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const valid = {
   schemaVersion: 1,
@@ -32,4 +37,14 @@ test('rejects incomplete or inferred pilot evidence', () => {
   assert.throws(() => validatePilotReport({ ...valid, artifacts: Array(65).fill(valid.artifacts[0]) }), /at most 64/);
   assert.throws(() => validatePilotReport({ ...valid, notRun: ['device unknown'] }), /name the check and reason/);
   assert.throws(() => validatePilotReport({ ...valid, notRun: Array(33).fill(valid.notRun[0]) }), /at most 32/);
+});
+
+test('tracked pilot reports satisfy the public evidence contract', async () => {
+  const directory = path.join(root, 'docs', 'pilot-reports');
+  const files = (await fs.readdir(directory)).filter((file) => file.endsWith('.json'));
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    const report = JSON.parse(await fs.readFile(path.join(directory, file), 'utf8'));
+    assert.equal(validatePilotReport(report), report, file);
+  }
 });
