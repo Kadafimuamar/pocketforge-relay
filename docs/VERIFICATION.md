@@ -6,7 +6,35 @@ the configured relay key, not public-key signer identity or external provenance.
 
 Initial record: 2026-08-13
 
-Latest automated rerun: 2026-09-03
+Latest automated rerun: 2026-09-08
+
+## Ten-unit release-readiness batch
+
+Tested source commit:
+`c050451dd9e5a36fc0e9b916d06f39cdb42774d0`
+
+The committed readiness branch ran:
+
+```powershell
+npm.cmd run check
+npm.cmd run verify:release
+npm.cmd run verify:pilot -- docs/pilot-reports/2026-08-25-pocketforge-lockfile.json
+npm.cmd run verify:pilot -- docs/pilot-reports/2026-08-25-yocto-queue.json
+npm.cmd test
+git diff --check
+```
+
+- Syntax checks: PASS
+- Pre-release metadata agreement for `v0.1.0`: PASS
+- Both tracked pilot-report contracts: PASS
+- Automated tests: 184 passed, 0 failed
+- Clean working tree before this evidence-only record: PASS
+- Fresh no-hardlinks local clone at readiness commit `26208a4c`: dependency
+  installation, syntax checks, release contract, 184 tests, and clean status
+  passed
+- Public branch push, GitHub Actions for this batch, PR review, merge, remote
+  clean clone, annotated tag, GitHub pre-release, and asset re-download:
+  `NOT RUN` pending separate external actions and approvals
 
 ## v0.1.0 pre-release candidate rerun
 

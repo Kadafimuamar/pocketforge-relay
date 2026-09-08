@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-08 - Release and pilot evidence readiness
+
+- Require pilot reports to record a valid date and bounded runtime description.
+- Bound command and artifact evidence, reject unsafe or duplicate artifact
+  paths, and require explicit reasons for every `NOT RUN` entry.
+- Verify every tracked pilot report in the automated suite.
+- Add a `v0.1.0` pre-release metadata contract and enforce it in CI.
+- Reconcile the unassigned contributor issue, candidate identity, release
+  notes, and open-source application evidence with observed state.
+
 ## 2026-09-03 - Human-governed proposal UI
 
 - Add an EN/KO/JA mobile flow for selecting relay-owned evidence, reviewing the

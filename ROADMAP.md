@@ -72,6 +72,14 @@ represented as implemented until code and verification records exist.
 
 ## September 2026 release gates
 
+The 2026-09-08 ten-unit readiness batch tightened the public pilot evidence
+contract, connected every tracked report to regression tests, added a native
+`v0.1.0` metadata check to CI, refreshed release/application evidence, and
+corrected the unassigned Issue #13 status. A fresh no-hardlinks local clone
+passed dependency installation, syntax checks, the release check, and 184
+tests. Branch publication, remote CI, merge, tag, and GitHub pre-release remain
+separate external gates.
+
 The 2026-09-04 maintenance batch closes the deletion-focus
 accessibility issue across all three destructive UI surfaces, keeps disclosure
 state synchronized, adds an Escape cancel path, implements standard conditional
