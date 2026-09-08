@@ -22,6 +22,9 @@ Before submitting an application, attach observed and dated evidence such as rel
 | 2026-08-25 | Live hosted-runner integration | The relay's one-shot approval dispatched and observed a real allowlisted workflow, collected two ZIPs, and reverified the required evidence SHA-256 | [Actions run 32813892748](https://github.com/sheryloe/pocketforge-relay/actions/runs/32813892748), [PR #8](https://github.com/sheryloe/pocketforge-relay/pull/8), [`VERIFICATION.md`](VERIFICATION.md) |
 | 2026-08-25 | Contributor entry paths | Five bounded starter issues were published with executable acceptance criteria; adapter and first-issue forms require reuse, scope, trust, and verification evidence | [Issues #10-#14](GOOD_FIRST_ISSUES.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
 | 2026-08-26 | Actions finalization and restart recovery | PRs #16 and #17 passed GitHub Actions and merged; local regression passed 156 tests with pre-download tamper rejection, durable completed runs, and interrupted-run finalization without redispatch | [PR #16](https://github.com/sheryloe/pocketforge-relay/pull/16), [PR #17](https://github.com/sheryloe/pocketforge-relay/pull/17), [`VERIFICATION.md`](VERIFICATION.md) |
+| 2026-08-31 | v0.1 candidate publication | PRs #19 and #20 merged; a clean remote clone passed dependency install, syntax checks, 164 tests, a real bundled-demo run, and three artifact digest checks | [PR #19](https://github.com/sheryloe/pocketforge-relay/pull/19), [PR #20](https://github.com/sheryloe/pocketforge-relay/pull/20), [`VERIFICATION.md`](VERIFICATION.md) |
+| 2026-09-04 | HTTP, process, and deletion hardening | PRs #23 and #24 merged strict request/static contracts, Windows process-tree handling, accessible destructive confirmations, and body-free artifact verification; the merged baseline passed 182 tests | [PR #23](https://github.com/sheryloe/pocketforge-relay/pull/23), [PR #24](https://github.com/sheryloe/pocketforge-relay/pull/24), [`VERIFICATION.md`](VERIFICATION.md) |
+| 2026-09-08 | Release and pilot evidence readiness | A fresh local no-hardlinks clone passed dependency installation, syntax checks, the `v0.1.0` metadata contract, and 184 tests; pilot reports now require dated, bounded, path-safe, explicit evidence | [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md), [`VERIFICATION.md`](VERIFICATION.md) |
 
 These entries show repository maintenance and local/browser verification. They
 do not establish downloads, active installations, external contributors, or
@@ -30,7 +33,8 @@ physical-device operation.
 ## Current gaps
 
 - No GitHub release, download history, or active opt-in relay count exists yet.
-- No external contributor or downstream adapter has been observed yet.
+- No external contributor or downstream adapter has been observed yet. Public
+  issue #13 is open and unassigned with no linked branch or pull request.
 - A dependency-free pinned external Node.js syntax/FIFO pilot passed; its
   upstream dependency-based `npm test` remains `NOT RUN` because that revision
   has no lockfile.

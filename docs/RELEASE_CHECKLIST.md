@@ -31,7 +31,10 @@ and artifact digests are recorded in [`VERIFICATION.md`](VERIFICATION.md).
 
 - [x] Clean dependency installation: PASS
 - [x] `npm run check`: PASS
-- [x] `npm test`: PASS (164 passed, 0 failed)
+- [x] `npm test`: PASS (184 passed, 0 failed in a fresh local no-hardlinks clone
+  of readiness commit `26208a4c`; remote merged-main rerun remains `NOT RUN`)
+- [x] `npm run verify:release`: PASS (`v0.1.0` metadata and unpublished
+  boundaries agree)
 - [x] Bundled demo from stopped server to downloaded artifact: PASS
 - [x] Invalid configuration exits before startup: PASS
 - [x] Graceful shutdown with active and queued work: PASS (automated contract)

@@ -21,7 +21,8 @@ installable English, Korean, and Japanese PWA.
 
 ## Executed evidence
 
-- local syntax checks and 164 automated tests: `PASS`
+- clean local candidate clone, syntax checks, release-metadata contract, and 184
+  automated tests: `PASS`
 - bundled demo build and artifact collection: `PASS`
 - clean, commit-pinned external `yocto-queue` clone, dependency install, tests,
   and artifact digest: `PASS`
@@ -29,8 +30,9 @@ installable English, Korean, and Japanese PWA.
   artifact collection, and SHA-256 re-download verification: `PASS`
 - mobile PWA review at 390 x 844 in English, Korean, and Japanese: `PASS`
 
-The immutable release-candidate commit and its clean-checkout rerun will be
-recorded before publication.
+The readiness branch passed from a fresh `--no-hardlinks` local clone on
+2026-09-08. The immutable merged `origin/main` SHA and remote clean-checkout
+rerun remain `NOT RUN` until the branch is published, reviewed, and merged.
 
 ## Known limitations
 
