@@ -15,6 +15,14 @@ function isIsoDate(value) {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+function isSafeArtifactPath(value) {
+  return isBoundedLine(value, 256)
+    && !value.startsWith('/')
+    && !value.includes('\\')
+    && !value.includes(':')
+    && value.split('/').every((segment) => segment && segment !== '.' && segment !== '..');
+}
+
 export function validatePilotReport(report) {
   if (!report || report.schemaVersion !== 1) throw new Error('Pilot report schemaVersion must be 1.');
   if (!isIsoDate(report.observedAt)) throw new Error('Pilot observedAt must be a valid YYYY-MM-DD date.');
@@ -26,9 +34,11 @@ export function validatePilotReport(report) {
   for (const entry of report.commands) {
     if (!entry || !isBoundedLine(entry.command, 1024) || !Number.isSafeInteger(entry.exitCode)) throw new Error('Pilot command evidence is malformed.');
   }
-  if (!Array.isArray(report.artifacts)) throw new Error('Pilot artifacts must be an array.');
+  if (!Array.isArray(report.artifacts) || report.artifacts.length > 64) throw new Error('Pilot artifacts must contain at most 64 entries.');
+  const artifactPaths = new Set();
   for (const artifact of report.artifacts) {
-    if (typeof artifact.path !== 'string' || !artifact.path || !SHA256.test(artifact.sha256 || '')) throw new Error('Pilot artifact evidence is malformed.');
+    if (!artifact || !isSafeArtifactPath(artifact.path) || !SHA256.test(artifact.sha256 || '') || artifactPaths.has(artifact.path)) throw new Error('Pilot artifact evidence is malformed.');
+    artifactPaths.add(artifact.path);
   }
   return report;
 }

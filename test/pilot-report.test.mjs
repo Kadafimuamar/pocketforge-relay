@@ -26,4 +26,7 @@ test('rejects incomplete or inferred pilot evidence', () => {
   assert.throws(() => validatePilotReport({ ...valid, commands: Array(33).fill(valid.commands[0]) }), /1 to 32/);
   assert.throws(() => validatePilotReport({ ...valid, commands: [{ command: 'npm test\nset TOKEN=secret', exitCode: 0 }] }), /command evidence/);
   assert.throws(() => validatePilotReport({ ...valid, artifacts: [{ path: 'x', sha256: 'unknown' }] }), /artifact evidence/);
+  assert.throws(() => validatePilotReport({ ...valid, artifacts: [{ path: '../secret', sha256: 'b'.repeat(64) }] }), /artifact evidence/);
+  assert.throws(() => validatePilotReport({ ...valid, artifacts: [valid.artifacts[0], valid.artifacts[0]] }), /artifact evidence/);
+  assert.throws(() => validatePilotReport({ ...valid, artifacts: Array(65).fill(valid.artifacts[0]) }), /at most 64/);
 });
