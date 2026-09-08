@@ -12,16 +12,17 @@ A version field alone is not a Git tag or published GitHub release.
   observed.
 - `NOT RUN`: not executed for the candidate commit; include the reason.
 
-Candidate checklist updated: 2026-08-31. Commands, immutable SHAs, run links,
+Candidate checklist updated: 2026-09-08. Commands, immutable SHAs, run links,
 and artifact digests are recorded in [`VERIFICATION.md`](VERIFICATION.md).
 
 ## 1. Candidate identity and repository state
 
 - [x] Record candidate version: PASS (`0.1.0`)
-- [x] Record full candidate commit SHA: PASS
-  (`3f690bd5208b1c8e8f123c11748b0277eb68fd70`)
+- [ ] Record full candidate commit SHA: `NOT RUN` until the current readiness
+  branch passes CI, merges, and the exact remote `main` SHA is re-read.
 - [x] Confirm the working tree is clean: PASS
-- [x] Confirm `main` and the intended remote commit agree: PASS
+- [x] Confirm the readiness branch base and `origin/main` agree: PASS
+  (`d63fc90ab6565e87e22253ac145f768dbced1442` before this batch)
 - [x] Review every candidate diff for secrets and unrelated files: PASS
 - [x] Confirm version, changelog, tag, and release title will agree: PASS
   (`0.1.0`, intended `v0.1.0`; changelog remains `Unreleased` until approval)
