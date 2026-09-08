@@ -22,6 +22,8 @@ test('rejects incomplete or inferred pilot evidence', () => {
   assert.throws(() => validatePilotReport({ ...valid, runtime: 'Node.js\nsecret' }), /bounded line/);
   assert.throws(() => validatePilotReport({ ...valid, cleanCheckout: false }), /recorded as clean/);
   assert.throws(() => validatePilotReport({ ...valid, resolvedCommit: 'main' }), /full Git commit/);
-  assert.throws(() => validatePilotReport({ ...valid, commands: [] }), /commands are required/);
+  assert.throws(() => validatePilotReport({ ...valid, commands: [] }), /1 to 32/);
+  assert.throws(() => validatePilotReport({ ...valid, commands: Array(33).fill(valid.commands[0]) }), /1 to 32/);
+  assert.throws(() => validatePilotReport({ ...valid, commands: [{ command: 'npm test\nset TOKEN=secret', exitCode: 0 }] }), /command evidence/);
   assert.throws(() => validatePilotReport({ ...valid, artifacts: [{ path: 'x', sha256: 'unknown' }] }), /artifact evidence/);
 });
